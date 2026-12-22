@@ -172,7 +172,3 @@ Not included in the first version:
 - verified campus email requirements;
 - recommendation systems;
 - fines or automatic escalation.
-
-## Repository file
-
-- `BorrowLoop-conversation.md` contains the complete project-planning conversation.
