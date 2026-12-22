@@ -1,0 +1,21 @@
+flowchart LR
+    subgraph Clients["BorrowLoop clients"]
+        Web["Web interface<br/>Blade · Tailwind · Alpine"]
+        Mobile["Mobile client<br/>NativePHP"]
+    end
+    subgraph Server["Application server"]
+        Laravel["Laravel 12 · PHP 8.2"]
+        Auth["Authentication and roles<br/>Spatie Laravel Permission"]
+        Loans["Catalog · requests · returns"]
+        History["Issue reports · maintenance · archiving"]
+        Laravel --> Auth
+        Laravel --> Loans
+        Laravel --> History
+    end
+    Database[("MySQL<br/>members · tools · loans · history")]
+
+    Web --> Laravel
+    Mobile --> Laravel
+    Auth --> Database
+    Loans --> Database
+    History --> Database

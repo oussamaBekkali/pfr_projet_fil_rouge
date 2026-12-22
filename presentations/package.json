@@ -1,0 +1,15 @@
+{
+  "name": "borrowloop-presentation",
+  "private": true,
+  "scripts": {
+    "render:diagrams": "mmdc -i diagrams/scrum.mmd -o diagrams/scrum.svg && mmdc -i diagrams/processus-2tup.mmd -o diagrams/processus-2tup.svg && mmdc -i diagrams/design-thinking.mmd -o diagrams/design-thinking.svg && mmdc -i diagrams/diagramme-cas-utilisation.mmd -o diagrams/diagramme-cas-utilisation.svg && mmdc -i diagrams/architecture.mmd -o diagrams/architecture.svg && mmdc -i diagrams/diagramme-de-classes.mmd -o diagrams/diagramme-de-classes.svg",
+    "build": "npm run render:diagrams && marp --pdf --allow-local-files presentation-fil-rouge.md --output presentation-fil-rouge.pdf"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "4.5.1",
+    "@mermaid-js/mermaid-cli": "12.2.0"
+  },
+  "allowScripts": {
+    "puppeteer@25.19.0": true
+  }
+}

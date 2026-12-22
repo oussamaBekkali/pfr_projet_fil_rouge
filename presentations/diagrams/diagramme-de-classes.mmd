@@ -1,0 +1,42 @@
+classDiagram
+    class Member {
+        +int id
+        +String name
+        +String email
+    }
+    class Tool {
+        +int id
+        +String name
+        +String condition
+        +String status
+    }
+    class Category {
+        +int id
+        +String name
+    }
+    class LoanRequest {
+        +int id
+        +Date pickupDate
+        +Date plannedReturnDate
+        +String status
+    }
+    class IssueReport {
+        +int id
+        +String description
+        +String status
+    }
+    class MaintenanceEntry {
+        +int id
+        +Date maintenanceDate
+        +String notes
+        +Decimal optionalCost
+    }
+
+    Member "1" --> "0..*" Tool : owns
+    Member "1" --> "0..*" LoanRequest : submits
+    Tool "1" --> "0..*" LoanRequest : requested for
+    Category "1" --> "0..*" Tool : categorizes
+    Tool "1" --> "0..*" MaintenanceEntry : has history
+    Member "1" --> "0..*" IssueReport : submits
+    Tool "1" --> "0..*" IssueReport : receives
+    IssueReport "0..1" --> "0..1" MaintenanceEntry : may become

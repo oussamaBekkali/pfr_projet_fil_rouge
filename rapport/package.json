@@ -1,0 +1,7 @@
+{
+  "name": "borrowloop-report-tools",
+  "private": true,
+  "scripts": {
+    "merge": "node merge-chapters.js"
+  }
+}

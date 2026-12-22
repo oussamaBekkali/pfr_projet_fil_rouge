@@ -1,0 +1,12 @@
+flowchart LR
+    subgraph Functional["Functional branch · BorrowLoop"]
+        Roles["Members and roles"] --> Catalogue["Tools and availability"]
+        Catalogue --> LoanRules["Requests, returns, maintenance"]
+    end
+    subgraph Technical["Technical branch · target stack"]
+        Laravel["PHP 8.2 · Laravel 12"] --> Access["Authentication and permissions"]
+        Access --> Storage["MySQL · persistence"]
+    end
+    LoanRules --> Design["Design and implementation"]
+    Storage --> Design
+    Design --> Product["BorrowLoop application"]

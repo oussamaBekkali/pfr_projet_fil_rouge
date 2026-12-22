@@ -1,0 +1,30 @@
+flowchart LR
+    Visitor([Visitor])
+    Borrower([Borrower])
+    Owner([Tool owner])
+    Admin([Administrator])
+
+    subgraph BorrowLoop["BorrowLoop · tool sharing"]
+        Catalog([Search and filter tools])
+        Request([Propose loan dates])
+        Cancel([Cancel a pending request])
+        Decision([Approve or decline a request])
+        Return([Record return and condition])
+        Report([Report an issue])
+        Maintenance([Add an official maintenance entry])
+        Archive([Archive a tool with history])
+        Moderate([Hide a listing or suspend an account])
+    end
+
+    Visitor --> Catalog
+    Borrower --> Catalog
+    Borrower --> Request
+    Borrower --> Cancel
+    Borrower --> Report
+    Owner --> Decision
+    Owner --> Return
+    Owner --> Maintenance
+    Owner --> Archive
+    Admin --> Moderate
+    Request -. owner decision .-> Decision
+    Report -. optional conversion .-> Maintenance
